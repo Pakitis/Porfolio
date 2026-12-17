@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Top-Bike — Motos de ocasión y taller</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Work+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#17181a;
+    --ink-2:#1f2124;
+    --steel:#2b2e33;
+    --steel-2:#383c42;
+    --paper:#ece8e0;
+    --paper-dim:#b9b6ae;
+    --amber:#f2a900;
+    --amber-dim:#c98d05;
+    --oxide:#c1441e;
+    --chrome:#9ca3aa;
+    --line:#3c3f45;
+    --radius:2px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'Work Sans',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Oswald',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.03em;
+    margin:0;
+  }
+  .mono{font-family:'JetBrains Mono',monospace;}
+  a{color:inherit;text-decoration:none;}
+  button{font-family:inherit;cursor:pointer;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
+  .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);}
+
+  /* focus visibility */
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+    outline:2px solid var(--amber);
+    outline-offset:2px;
+  }
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(23,24,26,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 24px;max-width:1180px;margin:0 auto;
+    gap:16px;flex-wrap:wrap;
+  }
+  .logo{
+    font-family:'Oswald',sans-serif;font-weight:700;font-size:1.5rem;
+    letter-spacing:0.04em;display:flex;align-items:baseline;gap:2px;
+  }
+  .logo span{color:var(--amber);}
+  nav.links{display:flex;gap:28px;align-items:center;}
+  nav.links a{
+    font-size:0.85rem;text-transform:uppercase;letter-spacing:0.08em;
+    color:var(--chrome);border-bottom:2px solid transparent;
+    padding:4px 0;transition:color .15s, border-color .15s;
+  }
+  nav.links a:hover{color:var(--paper);border-color:var(--amber);}
+  .nav-actions{display:flex;gap:10px;align-items:center;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:10px 18px;border-radius:var(--radius);
+    font-size:0.82rem;text-transform:uppercase;letter-spacing:0.06em;
+    border:1px solid transparent;font-weight:600;
+    transition:transform .12s ease, background .15s, border-color .15s, color .15s;
+  }
+  .btn:active{transform:translateY(1px);}
+  .btn-amber{background:var(--amber);color:var(--ink);}
+  .btn-amber:hover{background:#ffb81c;}
+  .btn-outline{border-color:var(--chrome);color:var(--paper);background:transparent;}
+  .btn-outline:hover{border-color:var(--amber);color:var(--amber);}
+  .btn-ghost{background:transparent;color:var(--chrome);border-color:var(--line);}
+  .btn-ghost:hover{color:var(--paper);border-color:var(--chrome);}
+  .btn-small{padding:6px 12px;font-size:0.72rem;}
+  .btn-danger{border-color:var(--oxide);color:var(--oxide);background:transparent;}
+  .btn-danger:hover{background:var(--oxide);color:var(--paper);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      repeating-linear-gradient(115deg, rgba(242,169,0,0.05) 0 2px, transparent 2px 46px),
+      linear-gradient(180deg, var(--ink-2), var(--ink) 70%);
+    border-bottom:1px solid var(--line);
+  }
+  .hero-inner{
+    max-width:1180px;margin:0 auto;padding:96px 24px 72px;
+    display:grid;grid-template-columns:1.15fr 0.85fr;gap:48px;align-items:end;
+  }
+  .eyebrow{
+    color:var(--amber);font-family:'JetBrains Mono',monospace;
+    font-size:0.78rem;letter-spacing:0.18em;text-transform:uppercase;
+    margin-bottom:18px;display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:'';width:22px;height:2px;background:var(--amber);display:inline-block;}
+  .hero h1{
+    font-size:clamp(2.6rem, 6vw, 4.6rem);line-height:0.98;font-weight:700;
+    color:var(--paper);
+  }
+  .hero h1 em{font-style:normal;color:var(--amber);}
+  .hero p.lead{
+    margin-top:22px;color:var(--paper-dim);font-size:1.05rem;max-width:46ch;line-height:1.55;
+  }
+  .hero-cta{margin-top:32px;display:flex;gap:14px;flex-wrap:wrap;}
+  .hero-plate{
+    justify-self:end;align-self:end;
+    background:var(--steel);border:1px solid var(--line);
+    padding:22px 22px 18px;border-radius:var(--radius);
+    box-shadow:0 20px 60px -20px rgba(0,0,0,0.6);
+  }
+  .hero-plate .pl-row{display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--chrome);letter-spacing:0.08em;margin-bottom:10px;text-transform:uppercase;}
+  .hero-plate .pl-num{font-family:'Oswald',sans-serif;font-size:2.4rem;color:var(--amber);letter-spacing:0.06em;line-height:1;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;text-align:center;}
+  .hero-plate .pl-foot{display:flex;justify-content:space-between;margin-top:12px;font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--chrome);}
+
+  /* ---------- SECTION HEADERS ---------- */
+  .section{padding:80px 0;border-bottom:1px solid var(--line);}
+  .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:36px;flex-wrap:wrap;}
+  .section-head h2{font-size:clamp(1.8rem,3.4vw,2.6rem);color:var(--paper);}
+  .section-head .tag{font-family:'JetBrains Mono',monospace;color:var(--amber);font-size:0.78rem;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:8px;display:block;}
+  .section-sub{color:var(--paper-dim);max-width:56ch;line-height:1.55;}
+
+  /* ---------- FILTER BAR ---------- */
+  .filters{
+    background:var(--steel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px 22px;margin-bottom:32px;
+    display:grid;grid-template-columns:repeat(6,1fr);gap:16px;align-items:end;
+  }
+  .field{display:flex;flex-direction:column;gap:6px;}
+  .field label{font-size:0.68rem;text-transform:uppercase;letter-spacing:0.09em;color:var(--chrome);font-family:'JetBrains Mono',monospace;}
+  .field .range-row{display:flex;gap:6px;align-items:center;}
+  .field input, .field select{
+    background:var(--ink);border:1px solid var(--line);color:var(--paper);
+    padding:9px 10px;border-radius:var(--radius);font-size:0.85rem;width:100%;font-family:'Work Sans',sans-serif;
+  }
+  .field input:focus, .field select:focus{border-color:var(--amber);outline:none;}
+  .field input::placeholder{color:var(--paper-dim);opacity:0.6;}
+  .filters .field.search{grid-column:span 2;}
+  .filters .field.wide{grid-column:span 1;}
+  .filter-reset{grid-column:span 1;}
+  .results-count{color:var(--paper-dim);font-size:0.85rem;margin-bottom:20px;font-family:'JetBrains Mono',monospace;}
+  .results-count b{color:var(--amber);}
+
+  /* ---------- CATALOG GRID ---------- */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .card{
+    background:var(--steel);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;display:flex;flex-direction:column;transition:border-color .15s, transform .15s;
+  }
+  .card:hover{border-color:var(--amber-dim);transform:translateY(-3px);}
+  .card-media{
+    aspect-ratio:16/10;background:
+      linear-gradient(160deg, #34383e, #1f2124);
+    display:flex;align-items:center;justify-content:center;position:relative;border-bottom:1px solid var(--line);
+  }
+  .card-media img{width:100%;height:100%;object-fit:cover;}
+  .card-media svg{width:56%;opacity:0.85;}
+  .card-badge{
+    position:absolute;top:10px;left:10px;background:var(--amber);color:var(--ink);
+    font-family:'JetBrains Mono',monospace;font-size:0.68rem;font-weight:700;
+    padding:4px 8px;border-radius:2px;letter-spacing:0.05em;
+  }
+  .card-body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:12px;flex:1;}
+  .card-title{font-family:'Oswald',sans-serif;font-size:1.15rem;color:var(--paper);text-transform:uppercase;letter-spacing:0.02em;}
+  .card-specs{display:flex;gap:14px;font-family:'JetBrains Mono',monospace;font-size:0.76rem;color:var(--chrome);flex-wrap:wrap;}
+  .card-specs span{display:flex;align-items:center;gap:5px;}
+  .card-price{font-family:'JetBrains Mono',monospace;font-size:1.35rem;color:var(--oxide);font-weight:700;}
+  .card-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:6px;}
+  .gauge-wrap{display:flex;align-items:center;gap:8px;}
+  .gauge-label{font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--chrome);text-transform:uppercase;letter-spacing:0.06em;}
+  .empty-state{
+    grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--paper-dim);
+    border:1px dashed var(--line);border-radius:var(--radius);
+  }
+  .empty-state h3{color:var(--paper);margin-bottom:10px;}
+
+  /* ---------- MODAL ---------- */
+  .modal-overlay{
+    position:fixed;inset:0;background:rgba(10,10,10,0.78);
+    display:none;align-items:center;justify-content:center;z-index:200;padding:20px;
+  }
+  .modal-overlay.open{display:flex;}
+  .modal{
+    background:var(--steel);border:1px solid var(--line);border-radius:var(--radius);
+    max-width:760px;width:100%;max-height:88vh;overflow-y:auto;position:relative;
+  }
+  .modal-close{
+    position:absolute;top:14px;right:14px;background:var(--ink);border:1px solid var(--line);
+    color:var(--paper);width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem;
+    z-index:2;
+  }
+  .modal-close:hover{border-color:var(--amber);color:var(--amber);}
+  .modal-media{aspect-ratio:16/8;background:linear-gradient(160deg,#34383e,#1f2124);display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line);}
+  .modal-media img{width:100%;height:100%;object-fit:cover;}
+  .modal-media svg{width:34%;opacity:0.85;}
+  .modal-body{padding:30px 32px 34px;}
+  .modal-body h3{font-size:1.7rem;color:var(--paper);margin-bottom:6px;}
+  .modal-specs{display:flex;gap:22px;flex-wrap:wrap;margin:18px 0 20px;font-family:'JetBrains Mono',monospace;font-size:0.85rem;color:var(--chrome);}
+  .modal-specs b{color:var(--paper);display:block;font-size:1rem;}
+  .modal-price{font-family:'JetBrains Mono',monospace;font-size:2rem;color:var(--oxide);font-weight:700;margin-bottom:16px;}
+  .modal-desc{color:var(--paper-dim);line-height:1.6;margin-bottom:26px;}
+  .modal-cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center;}
+  .modal-cta .phone-big{font-family:'JetBrains Mono',monospace;color:var(--amber);font-size:1.1rem;}
+
+  /* ---------- REPAIRS ---------- */
+  .repairs-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;}
+  .service-list{display:flex;flex-direction:column;gap:0;}
+  .service-item{
+    display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);
+  }
+  .service-item:first-child{padding-top:0;}
+  .service-icon{
+    width:40px;height:40px;flex:none;border:1px solid var(--line);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;color:var(--amber);
+  }
+  .service-icon svg{width:20px;height:20px;}
+  .service-item h4{font-family:'Oswald',sans-serif;text-transform:uppercase;font-size:1rem;color:var(--paper);letter-spacing:0.02em;margin-bottom:4px;}
+  .service-item p{color:var(--paper-dim);font-size:0.9rem;line-height:1.5;margin:0;}
+
+  .process{display:flex;flex-direction:column;gap:22px;position:relative;padding-left:38px;}
+  .process::before{content:'';position:absolute;left:13px;top:6px;bottom:6px;width:1px;background:var(--line);}
+  .process-step{position:relative;}
+  .process-step .num{
+    position:absolute;left:-38px;top:0;width:28px;height:28px;border-radius:50%;
+    background:var(--ink);border:1px solid var(--amber);color:var(--amber);
+    display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:0.78rem;font-weight:700;
+  }
+  .process-step h4{font-family:'Oswald',sans-serif;text-transform:uppercase;color:var(--paper);font-size:1rem;letter-spacing:0.02em;margin-bottom:4px;}
+  .process-step p{color:var(--paper-dim);font-size:0.88rem;margin:0;line-height:1.5;}
+  .repairs-cta{
+    margin-top:30px;background:var(--ink);border:1px solid var(--line);padding:22px;border-radius:var(--radius);
+    display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
+  }
+  .repairs-cta p{margin:0;color:var(--paper-dim);font-size:0.9rem;}
+
+  /* ---------- ADMIN ---------- */
+  #admin-panel{display:none;}
+  #admin-panel.open{display:block;}
+  .admin-grid{display:grid;grid-template-columns:0.9fr 1.1fr;gap:36px;align-items:start;}
+  .admin-form{background:var(--steel);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:14px;}
+  .admin-form .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .admin-form label{font-size:0.72rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--chrome);font-family:'JetBrains Mono',monospace;display:block;margin-bottom:5px;}
+  .admin-form input, .admin-form textarea{
+    width:100%;background:var(--ink);border:1px solid var(--line);color:var(--paper);
+    padding:10px 11px;border-radius:var(--radius);font-size:0.88rem;font-family:'Work Sans',sans-serif;
+  }
+  .admin-form textarea{resize:vertical;min-height:70px;}
+  .admin-form input:focus, .admin-form textarea:focus{border-color:var(--amber);outline:none;}
+  .admin-list{display:flex;flex-direction:column;gap:10px;max-height:640px;overflow-y:auto;padding-right:4px;}
+  .admin-row{
+    display:flex;align-items:center;gap:14px;background:var(--steel);border:1px solid var(--line);
+    padding:12px 14px;border-radius:var(--radius);
+  }
+  .admin-row .thumb{width:56px;height:44px;border-radius:2px;overflow:hidden;background:var(--ink);flex:none;display:flex;align-items:center;justify-content:center;}
+  .admin-row .thumb img{width:100%;height:100%;object-fit:cover;}
+  .admin-row .thumb svg{width:60%;opacity:0.8;}
+  .admin-row .info{flex:1;min-width:0;}
+  .admin-row .info .t{font-family:'Oswald',sans-serif;color:var(--paper);text-transform:uppercase;font-size:0.9rem;}
+  .admin-row .info .s{font-family:'JetBrains Mono',monospace;color:var(--chrome);font-size:0.74rem;}
+  .admin-row .actions{display:flex;gap:8px;flex:none;}
+  .lock-note{display:flex;align-items:center;gap:10px;color:var(--chrome);font-size:0.85rem;font-family:'JetBrains Mono',monospace;}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--ink-2);padding-top:64px;}
+  .footer-top{border-top:3px solid var(--amber);}
+  .footer-grid{
+    max-width:1180px;margin:0 auto;padding:0 24px 48px;
+    display:grid;grid-template-columns:1.1fr 1fr 1.2fr;gap:40px;
+  }
+  .footer-brand .logo{margin-bottom:14px;}
+  .footer-brand p{color:var(--paper-dim);font-size:0.88rem;line-height:1.6;max-width:32ch;}
+  .footer-col h5{font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--amber);margin-bottom:16px;}
+  .footer-contact{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:12px;}
+  .footer-contact li{display:flex;gap:10px;align-items:flex-start;color:var(--paper-dim);font-size:0.9rem;line-height:1.5;}
+  .footer-contact svg{width:17px;height:17px;flex:none;margin-top:2px;color:var(--amber);}
+  .schedule-table{width:100%;border-collapse:collapse;font-size:0.85rem;}
+  .schedule-table td{padding:6px 0;color:var(--paper-dim);border-bottom:1px solid var(--line);}
+  .schedule-table td:first-child{color:var(--paper);font-family:'JetBrains Mono',monospace;text-transform:uppercase;font-size:0.76rem;}
+  .schedule-table td:last-child{text-align:right;font-family:'JetBrains Mono',monospace;font-size:0.8rem;}
+  .schedule-table tr.today td{color:var(--amber);}
+  .schedule-table tr.today td:first-child::after{content:' • hoy';color:var(--amber);font-size:0.68rem;}
+  .map-frame{width:100%;height:170px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:16px;filter:grayscale(0.3) contrast(1.05);}
+  .map-frame iframe{width:100%;height:100%;border:0;}
+  .footer-bottom{
+    border-top:1px solid var(--line);padding:20px 24px;
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
+    max-width:1180px;margin:0 auto;color:var(--paper-dim);font-size:0.78rem;font-family:'JetBrains Mono',monospace;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:980px){
+    .hero-inner{grid-template-columns:1fr;}
+    .hero-plate{justify-self:start;}
+    .filters{grid-template-columns:repeat(2,1fr);}
+    .filters .field.search{grid-column:span 2;}
+    .grid{grid-template-columns:repeat(2,1fr);}
+    .repairs-grid{grid-template-columns:1fr;}
+    .admin-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr;gap:32px;}
+    nav.links{display:none;}
+  }
+  @media (max-width:620px){
+    .grid{grid-template-columns:1fr;}
+    .admin-form .row2{grid-template-columns:1fr;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="logo">TOP<span>-</span>BIKE</a>
+    <nav class="links">
+      <a href="#catalogo">Catálogo</a>
+      <a href="#reparaciones">Reparaciones</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="tel:+34937298015" class="btn btn-outline">☎ 93 729 80 15</a>
+      <button class="btn btn-ghost" id="admin-toggle">Modo taller</button>
+    </div>
+  </div>
+</header>
+
+<div id="top"></div>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow">Barberà del Vallès · Compra-venta y taller</div>
+      <h1>Motos con <em>historial</em>,<br>no con sorpresas.</h1>
+      <p class="lead">En Top-Bike revisamos, tasamos y ponemos a punto cada moto antes de publicarla. Cada anuncio muestra kilómetros, año y precio reales — sin letra pequeña.</p>
+      <div class="hero-cta">
+        <a href="#catalogo" class="btn btn-amber">Ver catálogo</a>
+        <a href="#reparaciones" class="btn btn-outline">Taller y reparaciones</a>
+      </div>
+    </div>
+    <div class="hero-plate">
+      <div class="pl-row"><span>Top-Bike</span><span>E</span></div>
+      <div class="pl-num">B · 224 · TB</div>
+      <div class="pl-foot">
+        <span>Ronda de Santa Maria, 224</span>
+        <span>Barberà del Vallès</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="catalogo">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="tag">Catálogo</span>
+        <h2>Motos disponibles</h2>
+      </div>
+      <p class="section-sub">Filtra por año, precio y kilometraje, u ordena por relevancia: las motos que más gente está mirando suben primero.</p>
+    </div>
+
+    <div class="filters">
+      <div class="field search">
+        <label for="f-search">Buscar</label>
+        <input type="text" id="f-search" placeholder="Marca o modelo...">
+      </div>
+      <div class="field">
+        <label for="f-year-min">Año desde</label>
+        <input type="number" id="f-year-min" placeholder="2010">
+      </div>
+      <div class="field">
+        <label for="f-year-max">Año hasta</label>
+        <input type="number" id="f-year-max" placeholder="2026">
+      </div>
+      <div class="field">
+        <label for="f-price-max">Precio máx. (€)</label>
+        <input type="number" id="f-price-max" placeholder="15000">
+      </div>
+      <div class="field">
+        <label for="f-km-max">Km máx.</label>
+        <input type="number" id="f-km-max" placeholder="50000">
+      </div>
+      <div class="field">
+        <label for="f-sort">Ordenar por</label>
+        <select id="f-sort">
+          <option value="relevancia">Relevancia</option>
+          <option value="precio-asc">Precio: menor a mayor</option>
+          <option value="precio-desc">Precio: mayor a menor</option>
+          <option value="anio-desc">Año: más nuevas</option>
+          <option value="km-asc">Kilometraje: menor a mayor</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="results-count" id="results-count"></div>
+    <div class="grid" id="catalog-grid"></div>
+  </div>
+</section>
+
+<section class="section" id="reparaciones">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="tag">Taller</span>
+        <h2>Reparaciones y mantenimiento</h2>
+      </div>
+      <p class="section-sub">Mecánicos propios, recambios originales y presupuesto cerrado antes de tocar la moto.</p>
+    </div>
+
+    <div class="repairs-grid">
+      <div class="service-list">
+        <div class="service-item">
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
+          <div>
+            <h4>Motor y transmisión</h4>
+            <p>Puesta a punto, cambio de aceite y filtros, cadena, embrague y correas.</p>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+          <div>
+            <h4>Frenos</h4>
+            <p>Pastillas, discos, líquido y purgado de sistema, delantero y trasero.</p>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12a8 8 0 1 0 16 0 8 8 0 1 0-16 0Z"/><path d="M4 12h16M12 4v16"/></svg></div>
+          <div>
+            <h4>Neumáticos y suspensión</h4>
+            <p>Montaje, equilibrado y ajuste de horquilla y amortiguadores.</p>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg></div>
+          <div>
+            <h4>Electricidad y batería</h4>
+            <p>Diagnosis con maleta, baterías, luces e instalación de accesorios.</p>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></div>
+          <div>
+            <h4>Pre-ITV</h4>
+            <p>Revisión completa antes de pasar la inspección técnica.</p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="process">
+          <div class="process-step">
+            <div class="num">1</div>
+            <h4>Diagnóstico</h4>
+            <p>Revisamos la moto y localizamos el problema, sin compromiso.</p>
+          </div>
+          <div class="process-step">
+            <div class="num">2</div>
+            <h4>Presupuesto</h4>
+            <p>Te lo enviamos por escrito antes de empezar. Sin sorpresas en la factura.</p>
+          </div>
+          <div class="process-step">
+            <div class="num">3</div>
+            <h4>Reparación</h4>
+            <p>Trabajamos con recambios originales u homologados, a tu elección.</p>
+          </div>
+          <div class="process-step">
+            <div class="num">4</div>
+            <h4>Entrega</h4>
+            <p>Prueba final y entrega con el trabajo realizado explicado en detalle.</p>
+          </div>
+        </div>
+        <div class="repairs-cta">
+          <p>¿Quieres pedir cita o preguntar por una avería?</p>
+          <a href="tel:+34937298015" class="btn btn-amber">Llamar al taller</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="admin-section" style="border-bottom:none;">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="tag">Modo taller</span>
+        <h2 id="admin-heading">Panel de administración</h2>
+      </div>
+      <div class="lock-note" id="admin-lock-note">🔒 Solo para el equipo de Top-Bike. Pulsa "Modo taller" arriba para entrar.</div>
+    </div>
+
+    <div id="admin-panel">
+      <div class="admin-grid">
+        <form class="admin-form" id="bike-form">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--chrome);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:4px;" id="form-mode-label">Publicar moto nueva</div>
+          <div class="row2">
+            <div>
+              <label for="in-brand">Marca</label>
+              <input type="text" id="in-brand" required placeholder="Honda">
+            </div>
+            <div>
+              <label for="in-model">Modelo</label>
+              <input type="text" id="in-model" required placeholder="CB500F">
+            </div>
+          </div>
+          <div class="row2">
+            <div>
+              <label for="in-year">Año</label>
+              <input type="number" id="in-year" required placeholder="2021">
+            </div>
+            <div>
+              <label for="in-km">Kilometraje</label>
+              <input type="number" id="in-km" required placeholder="12500">
+            </div>
+          </div>
+          <div class="row2">
+            <div>
+              <label for="in-price">Precio (€)</label>
+              <input type="number" id="in-price" required placeholder="4990">
+            </div>
+            <div>
+              <label for="in-phone">Teléfono de contacto</label>
+              <input type="text" id="in-phone" placeholder="937298015">
+            </div>
+          </div>
+          <div>
+            <label for="in-image">URL de imagen (opcional)</label>
+            <input type="text" id="in-image" placeholder="https://...">
+          </div>
+          <div>
+            <label for="in-desc">Descripción</label>
+            <textarea id="in-desc" placeholder="Estado, extras, revisiones hechas..."></textarea>
+          </div>
+          <div style="display:flex;gap:10px;margin-top:6px;">
+            <button type="submit" class="btn btn-amber">Publicar moto</button>
+            <button type="button" class="btn btn-ghost" id="form-cancel-edit" style="display:none;">Cancelar edición</button>
+          </div>
+        </form>
+
+        <div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--chrome);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:12px;">Motos publicadas</div>
+          <div class="admin-list" id="admin-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contacto">
+  <div class="footer-top">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">TOP<span>-</span>BIKE</div>
+        <p>Compra-venta de motos de ocasión y taller mecánico en Barberà del Vallès.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Contacto</h5>
+        <ul class="footer-contact">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.98.98 0 0 0-1.01.24l-1.57 1.97a15.05 15.05 0 0 1-6.59-6.59l1.94-1.6a.98.98 0 0 0 .24-1.01 11.36 11.36 0 0 1-.56-3.53c0-.54-.44-.99-.99-.99H4.19C3.64 3.3 3 3.55 3 4.19 3 13.68 10.32 21 19.81 21c.6 0 .99-.63.99-1.19v-3.44c0-.55-.45-.99-1-.99Z"/></svg>
+            <span><a href="tel:+34937298015">937 29 80 15</a></span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.3"/></svg>
+            <span>Ronda de Santa Maria, 224<br>08210 Barberà del Vallès, Barcelona</span>
+          </li>
+        </ul>
+        <div class="map-frame">
+          <iframe title="Ubicación Top-Bike" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=Ronda+de+Santa+Maria+224+08210+Barbera+del+Valles+Barcelona&output=embed"></iframe>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Horario</h5>
+        <table class="schedule-table" id="schedule-table"></table>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© <span id="year"></span> Top-Bike</span>
+    <span>Ronda de Santa Maria, 224 · Barberà del Vallès · 937 29 80 15</span>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <button class="modal-close" id="modal-close" aria-label="Cerrar">✕</button>
+    <div class="modal-media" id="modal-media"></div>
+    <div class="modal-body">
+      <h3 id="modal-title"></h3>
+      <div class="modal-specs" id="modal-specs"></div>
+      <div class="modal-price" id="modal-price"></div>
+      <p class="modal-desc" id="modal-desc"></p>
+      <div class="modal-cta">
+        <a href="tel:+34937298015" class="btn btn-amber" id="modal-call">☎ Llamar para ver la moto</a>
+        <span class="phone-big" id="modal-phone-display"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var CATALOG_KEY = "topbike-catalog-v1";
+  var VIEWS_KEY = "topbike-views-v1";
+  var DEFAULT_PHONE = "937298015";
+  var ADMIN_PASSWORD = "topbike2026";
+
+  var motoIcon = '<svg viewBox="0 0 64 40" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="#9ca3aa" stroke-width="1.6"><circle cx="12" cy="30" r="8"/><circle cx="50" cy="30" r="8"/><path d="M12 30h10l6-12h10l8 12h4"/><path d="M28 18h8l4 6"/><path d="M40 24l6-10h6"/></svg>';
+
+  var state = {
+    listings: [],
+    views: {},
+    adminMode: false,
+    editingId: null,
+    viewedThisSession: {}
+  };
+
+  function euros(n){
+    return new Intl.NumberFormat('es-ES').format(n) + " €";
+  }
+  function kmFmt(n){
+    return new Intl.NumberFormat('es-ES').format(n) + " km";
+  }
+  function uid(){
+    return 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+  }
+
+  function seedListings(){
+    return [
+      {id: uid(), brand:"Honda", model:"CB500F", year:2021, km:12500, price:4990, phone:DEFAULT_PHONE, image:"", desc:"Única propietaria, revisiones al día, neumáticos nuevos. Ideal para carnet A2."},
+      {id: uid(), brand:"Yamaha", model:"MT-07", year:2019, km:28900, price:5490, phone:DEFAULT_PHONE, image:"", desc:"Escape homologado, mantenimiento en nuestro taller desde el primer día."},
+      {id: uid(), brand:"Kawasaki", model:"Z650", year:2020, km:16200, price:5990, phone:DEFAULT_PHONE, image:"", desc:"Estado impecable, siempre en garaje. Se entrega con ITV pasada."},
+      {id: uid(), brand:"Vespa", model:"Primavera 125", year:2022, km:5400, price:3390, phone:DEFAULT_PHONE, image:"", desc:"Perfecta para ciudad, muy poco uso, batería y neumáticos nuevos."},
+      {id: uid(), brand:"Suzuki", model:"V-Strom 650", year:2018, km:41200, price:5290, phone:DEFAULT_PHONE, image:"", desc:"Preparada para viajar: maletas laterales y protecciones incluidas."},
+      {id: uid(), brand:"KTM", model:"Duke 390", year:2023, km:3100, price:5790, phone:DEFAULT_PHONE, image:"", desc:"Prácticamente nueva, aún en garantía de fábrica."}
+    ];
+  }
+
+  async function loadData(){
+    try{
+      var c = await window.storage.get(CATALOG_KEY, true);
+      state.listings = c ? JSON.parse(c.value) : null;
+    }catch(e){ state.listings = null; }
+    if(!state.listings || !state.listings.length){
+      state.listings = seedListings();
+      await saveListings();
+    }
+    try{
+      var v = await window.storage.get(VIEWS_KEY, true);
+      state.views = v ? JSON.parse(v.value) : {};
+    }catch(e){ state.views = {}; }
+  }
+
+  async function saveListings(){
+    try{ await window.storage.set(CATALOG_KEY, JSON.stringify(state.listings), true); }
+    catch(e){ console.error("No se pudo guardar el catálogo", e); }
+  }
+  async function saveViews(){
+    try{ await window.storage.set(VIEWS_KEY, JSON.stringify(state.views), true); }
+    catch(e){ console.error("No se pudieron guardar las visitas", e); }
+  }
+
+  function maxViews(){
+    var max = 1;
+    state.listings.forEach(function(l){
+      var v = state.views[l.id] || 0;
+      if(v > max) max = v;
+    });
+    return max;
+  }
+
+  function gaugeSvg(pct){
+    var dash = Math.max(2, Math.min(100, pct));
+    return '<svg viewBox="0 0 100 56" width="46" height="26">' +
+      '<path d="M8 50 A42 42 0 0 1 92 50" fill="none" stroke="#3c3f45" stroke-width="8" stroke-linecap="round" pathLength="100"/>' +
+      '<path d="M8 50 A42 42 0 0 1 92 50" fill="none" stroke="#f2a900" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="'+dash+' 100"/>' +
+      '</svg>';
+  }
+
+  function mediaHtml(listing){
+    if(listing.image){
+      return '<img src="'+escapeHtml(listing.image)+'" alt="'+escapeHtml(listing.brand+' '+listing.model)+'">';
+    }
+    return motoIcon;
+  }
+
+  function escapeHtml(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+
+  function getFilters(){
+    return {
+      search: document.getElementById('f-search').value.trim().toLowerCase(),
+      yearMin: parseFloat(document.getElementById('f-year-min').value) || null,
+      yearMax: parseFloat(document.getElementById('f-year-max').value) || null,
+      priceMax: parseFloat(document.getElementById('f-price-max').value) || null,
+      kmMax: parseFloat(document.getElementById('f-km-max').value) || null,
+      sort: document.getElementById('f-sort').value
+    };
+  }
+
+  function applyFiltersAndSort(){
+    var f = getFilters();
+    var list = state.listings.filter(function(l){
+      if(f.search){
+        var hay = (l.brand + ' ' + l.model).toLowerCase();
+        if(hay.indexOf(f.search) === -1) return false;
+      }
+      if(f.yearMin != null && l.year < f.yearMin) return false;
+      if(f.yearMax != null && l.year > f.yearMax) return false;
+      if(f.priceMax != null && l.price > f.priceMax) return false;
+      if(f.kmMax != null && l.km > f.kmMax) return false;
+      return true;
+    });
+
+    list.sort(function(a,b){
+      switch(f.sort){
+        case 'precio-asc': return a.price - b.price;
+        case 'precio-desc': return b.price - a.price;
+        case 'anio-desc': return b.year - a.year;
+        case 'km-asc': return a.km - b.km;
+        case 'relevancia':
+        default:
+          return (state.views[b.id]||0) - (state.views[a.id]||0);
+      }
+    });
+    return list;
+  }
+
+  function renderCatalog(){
+    var grid = document.getElementById('catalog-grid');
+    var list = applyFiltersAndSort();
+    var mv = maxViews();
+
+    document.getElementById('results-count').innerHTML =
+      list.length ? ('<b>'+list.length+'</b> moto'+(list.length===1?'':'s')+' encontrada'+(list.length===1?'':'s')) : '';
+
+    if(!list.length){
+      grid.innerHTML = '<div class="empty-state"><h3>No hay motos con esos filtros</h3><p>Prueba a ampliar el rango de año, precio o kilometraje.</p></div>';
+      return;
+    }
+
+    grid.innerHTML = list.map(function(l){
+      var v = state.views[l.id] || 0;
+      var pct = Math.round((v / mv) * 100);
+      var badge = state.listings.indexOf(l) === -1 ? '' : '';
+      return (
+        '<article class="card" data-id="'+l.id+'">'+
+          '<div class="card-media">'+
+            (v >= mv && mv > 3 ? '<span class="card-badge">Más vista</span>' : '')+
+            mediaHtml(l)+
+          '</div>'+
+          '<div class="card-body">'+
+            '<div class="card-title">'+escapeHtml(l.brand)+' '+escapeHtml(l.model)+'</div>'+
+            '<div class="card-specs">'+
+              '<span class="mono">'+l.year+'</span>'+
+              '<span class="mono">'+kmFmt(l.km)+'</span>'+
+            '</div>'+
+            '<div class="card-price">'+euros(l.price)+'</div>'+
+            '<div class="card-foot">'+
+              '<div class="gauge-wrap">'+gaugeSvg(pct)+'<span class="gauge-label">'+v+' vistas</span></div>'+
+              '<button class="btn btn-small btn-outline js-view" data-id="'+l.id+'">Ver ficha</button>'+
+            '</div>'+
+          '</div>'+
+        '</article>'
+      );
+    }).join('');
+
+    Array.prototype.forEach.call(grid.querySelectorAll('.js-view'), function(btn){
+      btn.addEventListener('click', function(){ openModal(btn.getAttribute('data-id')); });
+    });
+    Array.prototype.forEach.call(grid.querySelectorAll('.card'), function(card){
+      card.addEventListener('click', function(e){
+        if(e.target.closest('.js-view')) return;
+        openModal(card.getAttribute('data-id'));
+      });
+    });
+  }
+
+  async function openModal(id){
+    var l = state.listings.find(function(x){ return x.id === id; });
+    if(!l) return;
+
+    if(!state.viewedThisSession[id]){
+      state.viewedThisSession[id] = true;
+      state.views[id] = (state.views[id] || 0) + 1;
+      saveViews();
+    }
+
+    document.getElementById('modal-media').innerHTML = mediaHtml(l);
+    document.getElementById('modal-title').textContent = l.brand + ' ' + l.model;
+    document.getElementById('modal-specs').innerHTML =
+      '<div><b>'+l.year+'</b>Año</div>'+
+      '<div><b>'+kmFmt(l.km)+'</b>Kilometraje</div>'+
+      '<div><b>'+(state.views[id]||0)+'</b>Visitas</div>';
+    document.getElementById('modal-price').textContent = euros(l.price);
+    document.getElementById('modal-desc').textContent = l.desc || 'Sin descripción adicional. Llama para más información.';
+    var phone = l.phone || DEFAULT_PHONE;
+    document.getElementById('modal-call').setAttribute('href', 'tel:+34' + phone.replace(/\s/g,''));
+    document.getElementById('modal-phone-display').textContent = formatPhone(phone);
+
+    document.getElementById('modal-overlay').classList.add('open');
+    renderCatalog();
+  }
+
+  function formatPhone(p){
+    p = String(p).replace(/\D/g,'');
+    if(p.length === 9) return p.slice(0,3)+' '+p.slice(3,6)+' '+p.slice(6);
+    return p;
+  }
+
+  function closeModal(){
+    document.getElementById('modal-overlay').classList.remove('open');
+  }
+
+  // ---------- ADMIN ----------
+  function toggleAdmin(){
+    if(state.adminMode){
+      state.adminMode = false;
+      document.getElementById('admin-panel').classList.remove('open');
+      document.getElementById('admin-lock-note').style.display = 'flex';
+      document.getElementById('admin-toggle').textContent = 'Modo taller';
+      return;
+    }
+    var pass = window.prompt('Introduce la contraseña de administración:');
+    if(pass === ADMIN_PASSWORD){
+      state.adminMode = true;
+      document.getElementById('admin-panel').classList.add('open');
+      document.getElementById('admin-lock-note').style.display = 'none';
+      document.getElementById('admin-toggle').textContent = 'Salir del modo taller';
+      renderAdminList();
+      document.getElementById('admin-section').scrollIntoView({behavior:'smooth'});
+    } else if(pass !== null){
+      window.alert('Contraseña incorrecta.');
+    }
+  }
+
+  function renderAdminList(){
+    var wrap = document.getElementById('admin-list');
+    if(!state.listings.length){
+      wrap.innerHTML = '<div class="empty-state">Todavía no hay motos publicadas.</div>';
+      return;
+    }
+    wrap.innerHTML = state.listings.map(function(l){
+      return (
+        '<div class="admin-row">'+
+          '<div class="thumb">'+mediaHtml(l)+'</div>'+
+          '<div class="info">'+
+            '<div class="t">'+escapeHtml(l.brand)+' '+escapeHtml(l.model)+'</div>'+
+            '<div class="s">'+l.year+' · '+kmFmt(l.km)+' · '+euros(l.price)+' · '+(state.views[l.id]||0)+' vistas</div>'+
+          '</div>'+
+          '<div class="actions">'+
+            '<button class="btn btn-small btn-outline js-edit" data-id="'+l.id+'">Editar</button>'+
+            '<button class="btn btn-small btn-danger js-delete" data-id="'+l.id+'">Eliminar</button>'+
+          '</div>'+
+        '</div>'
+      );
+    }).join('');
+
+    Array.prototype.forEach.call(wrap.querySelectorAll('.js-edit'), function(btn){
+      btn.addEventListener('click', function(){ startEdit(btn.getAttribute('data-id')); });
+    });
+    Array.prototype.forEach.call(wrap.querySelectorAll('.js-delete'), function(btn){
+      btn.addEventListener('click', function(){ deleteListing(btn.getAttribute('data-id')); });
+    });
+  }
+
+  function startEdit(id){
+    var l = state.listings.find(function(x){ return x.id === id; });
+    if(!l) return;
+    state.editingId = id;
+    document.getElementById('in-brand').value = l.brand;
+    document.getElementById('in-model').value = l.model;
+    document.getElementById('in-year').value = l.year;
+    document.getElementById('in-km').value = l.km;
+    document.getElementById('in-price').value = l.price;
+    document.getElementById('in-phone').value = l.phone || '';
+    document.getElementById('in-image').value = l.image || '';
+    document.getElementById('in-desc').value = l.desc || '';
+    document.getElementById('form-mode-label').textContent = 'Editando: ' + l.brand + ' ' + l.model;
+    document.getElementById('form-cancel-edit').style.display = 'inline-flex';
+    document.getElementById('bike-form').scrollIntoView({behavior:'smooth', block:'center'});
+  }
+
+  function resetForm(){
+    state.editingId = null;
+    document.getElementById('bike-form').reset();
+    document.getElementById('form-mode-label').textContent = 'Publicar moto nueva';
+    document.getElementById('form-cancel-edit').style.display = 'none';
+  }
+
+  async function deleteListing(id){
+    if(!window.confirm('¿Eliminar esta moto del catálogo?')) return;
+    state.listings = state.listings.filter(function(l){ return l.id !== id; });
+    delete state.views[id];
+    await saveListings();
+    await saveViews();
+    renderAdminList();
+    renderCatalog();
+  }
+
+  async function handleFormSubmit(e){
+    e.preventDefault();
+    var data = {
+      brand: document.getElementById('in-brand').value.trim(),
+      model: document.getElementById('in-model').value.trim(),
+      year: parseInt(document.getElementById('in-year').value, 10),
+      km: parseInt(document.getElementById('in-km').value, 10),
+      price: parseInt(document.getElementById('in-price').value, 10),
+      phone: document.getElementById('in-phone').value.trim() || DEFAULT_PHONE,
+      image: document.getElementById('in-image').value.trim(),
+      desc: document.getElementById('in-desc').value.trim()
+    };
+    if(!data.brand || !data.model || isNaN(data.year) || isNaN(data.km) || isNaN(data.price)){
+      window.alert('Completa marca, modelo, año, km y precio.');
+      return;
+    }
+
+    if(state.editingId){
+      var idx = state.listings.findIndex(function(l){ return l.id === state.editingId; });
+      if(idx > -1){
+        state.listings[idx] = Object.assign({}, state.listings[idx], data);
+      }
+    } else {
+      data.id = uid();
+      state.listings.unshift(data);
+    }
+    await saveListings();
+    resetForm();
+    renderAdminList();
+    renderCatalog();
+  }
+
+  // ---------- SCHEDULE ----------
+  function renderSchedule(){
+    var days = [
+      {label:'Lunes', hours:['8:30 – 13:00','15:30 – 20:00']},
+      {label:'Martes', hours:['8:30 – 13:00','15:30 – 20:00']},
+      {label:'Miércoles', hours:['8:30 – 13:00','15:30 – 20:00']},
+      {label:'Jueves', hours:['8:30 – 13:00','15:30 – 20:00']},
+      {label:'Viernes', hours:['8:30 – 16:00']},
+      {label:'Sábado', hours:['Cerrado']},
+      {label:'Domingo', hours:['Cerrado']}
+    ];
+    var jsDay = new Date().getDay(); // 0 = domingo
+    var todayIndex = jsDay === 0 ? 6 : jsDay - 1;
+    var table = document.getElementById('schedule-table');
+    table.innerHTML = days.map(function(d, i){
+      return '<tr class="'+(i===todayIndex?'today':'')+'"><td>'+d.label+'</td><td>'+d.hours.join('<br>')+'</td></tr>';
+    }).join('');
+  }
+
+  // ---------- INIT ----------
+  async function init(){
+    await loadData();
+    renderCatalog();
+    renderSchedule();
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    ['f-search','f-year-min','f-year-max','f-price-max','f-km-max','f-sort'].forEach(function(id){
+      document.getElementById(id).addEventListener('input', renderCatalog);
+      document.getElementById(id).addEventListener('change', renderCatalog);
+    });
+
+    document.getElementById('admin-toggle').addEventListener('click', toggleAdmin);
+    document.getElementById('bike-form').addEventListener('submit', handleFormSubmit);
+    document.getElementById('form-cancel-edit').addEventListener('click', resetForm);
+    document.getElementById('modal-close').addEventListener('click', closeModal);
+    document.getElementById('modal-overlay').addEventListener('click', function(e){
+      if(e.target === document.getElementById('modal-overlay')) closeModal();
+    });
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape') closeModal();
+    });
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>

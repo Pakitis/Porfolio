@@ -2,335 +2,399 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <!-- viewport hace que la página se adapte correctamente a pantallas de móvil -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portfolio — Sebastián Rodríguez</title>
-  <meta name="description" content="Desarrollador web con experiencia en HTML, CSS, JavaScript, PHP y MySQL. Ampliando conocimientos en Python y Ciberseguridad." />
-  <!-- Cargamos las fuentes tipográficas desde Google Fonts (servicio gratuito externo) -->
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <title>Sebastián Rodríguez — Desarrollador web</title>
+  <meta name="description" content="Desarrollador web en Barcelona. Webs para negocios locales, aplicaciones con JavaScript, PHP y MySQL. Formándome en Python y Ciberseguridad." />
+  <meta name="theme-color" content="#0c0c0b" />
+
+  <!-- Open Graph: cómo se ve el enlace al compartirlo (LinkedIn, WhatsApp...) -->
+  <meta property="og:title" content="Sebastián Rodríguez — Desarrollador web" />
+  <meta property="og:description" content="Webs para negocios locales y aplicaciones con JavaScript, PHP y MySQL." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/img/proyectos/top-bike.jpg" />
+
+  <!-- Favicon en SVG con las iniciales -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff7a3d'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='34' fill='%230c0c0b'%3Esr%3C/text%3E%3C/svg%3E" />
+
+  <!-- Fuentes: Instrument Serif (títulos), Geist (texto) y Geist Mono (detalles técnicos) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/style.css" />
 </head>
 
 <body>
-  <nav>
-    <div class="nav-inner">
+  <!-- Capa de ruido sutil para dar textura al fondo -->
+  <div class="grain" aria-hidden="true"></div>
 
-      <!-- Logo / nombre que al hacer clic vuelve al inicio -->
-      <a href="#hero" class="nav-logo">Sebastián Rodríguez</a>
-      <button class="nav-burger" id="navBurger" aria-label="Abrir menú">
-        <span></span>
-        <span></span>
-        <span></span>
+  <!-- ═══════════════ NAVEGACIÓN ═══════════════ -->
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo" aria-label="Inicio">
+        <span class="nav-logo-mark">sr</span>
+        <span class="nav-logo-text">Sebastián Rodríguez</span>
+      </a>
+
+      <button class="nav-burger" id="navBurger" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span>
       </button>
 
-      <!-- Lista de enlaces de navegación -->
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#about">Sobre mí</a></li>
-        <li><a href="#skills">Habilidades</a></li>
-        <li><a href="#projects">Proyectos</a></li>
-        <li><a href="#contact">Contacto</a></li>
-      </ul>
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#projects">Proyectos</a></li>
+          <li><a href="#about">Sobre mí</a></li>
+          <li><a href="#skills">Stack</a></li>
+          <li><a href="#contact" class="nav-cta">Contacto</a></li>
+        </ul>
+      </nav>
     </div>
-  </nav>
+  </header>
 
   <main>
 
-    <!--PORTADA
-         Primera pantalla que ve el usuario.
-         Contiene nombre, descripción y botones de acción.-->
+    <!-- ═══════════════ PORTADA ═══════════════ -->
     <section id="hero">
-      <div class="container">
-        <div class="hero-tag">Disponible para proyectos</div>
-        <!-- Título principal con clase fade-up para que aparezca con animación al cargar -->
-        <h1 class="hero-name fade-up">
-          Hola, soy<br />
-          <em>Sebastián Rodríguez</em>
+      <div class="container hero-inner">
+        <p class="hero-status reveal">
+          <span class="dot" aria-hidden="true"></span>
+          Disponible para proyectos · Barcelona
+        </p>
+
+        <h1 class="hero-title reveal">
+          Diseño y construyo <em>webs</em><br />
+          que ayudan a negocios<br />
+          a <em>vender más</em>.
         </h1>
 
-        <!-- Descripción corta del perfil profesional -->
-        <p class="hero-desc fade-up">
-          Desarrollador web con experiencia en HTML, CSS, JavaScript, PHP y MySQL.
-          Autodidacta, organizado y con gran motivación por seguir creciendo en programación y ciberseguridad.
-        </p>
-
-        <div class="hero-btns fade-up">
-
-          <!-- Botón principal: baja a la sección de proyectos -->
-          <a href="#projects" class="btn btn-primary">
-            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path d="M3 12l9-9 9 9M4 10v10a1 1 0 001 1h5v-5h4v5h5a1 1 0 001-1V10"/>
-            </svg>
-            Ver proyectos
-          </a>
-
-          <a href="assets/cv.pdf" download class="btn btn-outline">
-            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path d="M12 5v14M5 12l7 7 7-7"/>
-            </svg>
-            Descargar CV
-          </a>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- SECCIÓN SOBRE MÍ
-         Presentación personal con foto y datos de contacto rápidos.-->
-    <section id="about">
-      <div class="container">
-        <!-- Grid de dos columnas: foto a la izquierda, texto a la derecha -->
-        <div class="about-grid">
-          <!-- Columna izquierda: foto de perfil -->
-          <div class="about-img-wrap fade-up">
-            <div class="img-placeholder">
-              <svg width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                <circle cx="12" cy="8" r="4"/>
-                <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
-              </svg>
-              Sebastián Rodríguez
-            </div>
-          </div>
-
-          <!-- Columna derecha: texto e información -->
-          <div class="fade-up">
-            <p class="section-label">Sobre mí</p>
-            <h2 class="section-title">Desarrollador apasionado por el código limpio</h2>
-            <p class="section-body">
-              Soy un programador con experiencia en desarrollo web y gestión de bases de datos,
-              con trayectoria en la creación de páginas web y bases de datos con PHP y MySQL.
-              Actualmente ampliando mis conocimientos en Python y Ciberseguridad, con prácticas
-              reales en optimización de código, integración de IA y mejora de consultas SQL.
-              Me defino como una persona autodidacta, organizada y con gran motivación para
-              continuar desarrollando mis competencias técnicas.
-            </p>
-
-            <!-- Datos rápidos con iconos -->
-            <div class="about-details">
-              <div class="about-detail">
-                <!-- Icono de localización -->
-                <svg width="16" height="16" fill="none" stroke="var(--accent)" stroke-width="2" viewBox="0 0 24 24">
-                  <path d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/>
-                  <circle cx="12" cy="11" r="3"/>
-                </svg>
-                <span>Barcelona, España</span>
-              </div>
-              <div class="about-detail">
-                <!-- Icono de reloj / experiencia -->
-                <svg width="16" height="16" fill="none" stroke="var(--accent)" stroke-width="2" viewBox="0 0 24 24">
-                  <circle cx="12" cy="12" r="10"/>
-                  <path d="M12 6v6l4 2"/>
-                </svg>
-                <span>Prácticas en Programación, BBDD e IA (2025)</span>
-              </div>
-              <div class="about-detail">
-                <!-- Icono de escudo / seguridad -->
-                <svg width="16" height="16" fill="none" stroke="var(--accent)" stroke-width="2" viewBox="0 0 24 24">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                </svg>
-                <span>Cursando Ciberseguridad</span>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- SECCIÓN HABILIDADES
-         Muestra las tecnologías organizadas por categorías
-         usando tarjetas con etiquetas visuales.-->
-    <section id="skills">
-      <div class="container">
-        <p class="section-label fade-up">Tecnologías</p>
-        <h2 class="section-title fade-up">Habilidades</h2>
-        <p class="section-body fade-up">
-          Las herramientas y lenguajes con los que trabajo para construir productos web sólidos.
-        </p>
-
-        <!-- Grid de tarjetas de habilidades, se adapta automáticamente al ancho disponible -->
-        <div class="skills-grid">
-
-          <!-- Cada skill-category es una tarjeta con un grupo de tecnologías -->
-          <div class="skill-category fade-up">
-            <div class="skill-cat-title">Lenguajes</div>
-            <div class="skill-list">
-              <!-- Cada skill-tag es una pequeña etiqueta visual -->
-              <span class="skill-tag">HTML5</span>
-              <span class="skill-tag">CSS3</span>
-              <span class="skill-tag">JavaScript</span>
-              <span class="skill-tag">PHP</span>
-              <span class="skill-tag">Python</span>
-            </div>
-          </div>
-
-          <div class="skill-category fade-up">
-            <div class="skill-cat-title">Base de datos</div>
-            <div class="skill-list">
-              <span class="skill-tag">MySQL</span>
-              <span class="skill-tag">SQL</span>
-            </div>
-          </div>
-
-          <div class="skill-category fade-up">
-            <div class="skill-cat-title">Habilidades técnicas</div>
-            <div class="skill-list">
-              <span class="skill-tag">Desarrollo web</span>
-              <span class="skill-tag">Diseño responsivo</span>
-              <span class="skill-tag">Optimización de código</span>
-              <span class="skill-tag">Integración de IA</span>
-            </div>
-          </div>
-
-          <div class="skill-category fade-up">
-            <div class="skill-cat-title">Aprendiendo</div>
-            <div class="skill-list">
-              <span class="skill-tag">Ciberseguridad</span>
-              <span class="skill-tag">Python avanzado</span>
-              <span class="skill-tag">Git</span>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!--SECCIÓN PROYECTOS
-         Tarjetas con los proyectos destacados.
-         Cada tarjeta incluye descripción, tecnologías
-         y botones para visualizar y ver el código. -->
-    <section id="projects">
-      <div class="container">
-        <p class="section-label fade-up">Trabajo</p>
-        <h2 class="section-title fade-up">Proyectos destacados</h2>
-
-        <div class="projects-grid">
-
-          <!-- ── PROYECTO 01: LocalScan ──
-               Aplicación que usa APIs externas gratuitas para
-               localizar negocios sin presencia web en el mapa. -->
-          <div class="project-card fade-up">
-            <div>
-              <div class="project-number">01 —</div>
-              <h3 class="project-title">LocalScan</h3>
-              <p class="project-desc">
-                Aplicación web que detecta negocios locales sin presencia web usando datos de
-                OpenStreetMap. Permite buscar por ciudad, barrio o GPS, filtra por tipo de negocio
-                y muestra los resultados en un mapa interactivo con código de colores.
-              </p>
-              <!-- Etiquetas de tecnologías usadas en el proyecto -->
-              <div class="project-tags">
-                <span class="project-tag">HTML</span>
-                <span class="project-tag">CSS</span>
-                <span class="project-tag">JavaScript</span>
-                <span class="project-tag">OpenStreetMap API</span>
-                <span class="project-tag">Leaflet.js</span>
-              </div>
-            </div>
-
-            <!-- Botones del proyecto -->
-            <div class="project-links">
-              <!-- Visualizar: abre el proyecto en una nueva pestaña -->
-              <a href="assets/proyectos/localscan/index.html" class="project-link primary" target="_blank" rel="noopener">
-                <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                Visualizar
-              </a>
-              <!-- GitHub: enlace al repositorio con el código fuente -->
-              <a href="https://github.com/Pakitis/localscan" class="project-link" target="_blank" rel="noopener">
-                <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.11.82-.26.82-.58v-2.03c-3.34.72-4.04-1.61-4.04-1.61-.55-1.4-1.34-1.77-1.34-1.77-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.48 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 016 0c2.29-1.55 3.3-1.23 3.3-1.23.64 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.21.7.82.58C20.56 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
-                GitHub
-              </a>
-            </div>
-          </div>
-
-          <!-- ── PROYECTO 02: Gestión de Base de Datos ──
-               CRUD completo (Crear, Leer, Actualizar, Eliminar)
-               usando PHP como backend y MySQL como base de datos. -->
-          <div class="project-card fade-up">
-            <div>
-              <div class="project-number">02 —</div>
-              <h3 class="project-title">Gestión de Base de Datos</h3>
-              <p class="project-desc">
-                Aplicación web con PHP y MySQL para gestionar usuarios y productos.
-                Implementa funcionalidades completas de inserción, eliminación y visualización
-                de datos a través de una interfaz sencilla e intuitiva.
-              </p>
-              <div class="project-tags">
-                <span class="project-tag">PHP</span>
-                <span class="project-tag">MySQL</span>
-                <span class="project-tag">HTML</span>
-                <span class="project-tag">CSS</span>
-              </div>
-            </div>
-            <div class="project-links">
-              <!-- ✏️ Cuando tengas el proyecto subido, cambia el href por la ruta correcta -->
-              <a href="assets/proyectos/bbdd/gestion-bbdd.html" class="project-link primary" target="_blank" rel="noopener">
-                <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                Visualizar
-              </a>
-              <!-- ✏️ Cambia la URL por la de tu repo real -->
-              <a href="https://github.com/Pakitis/gestion-bbdd" class="project-link" target="_blank" rel="noopener">
-                <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.11.82-.26.82-.58v-2.03c-3.34.72-4.04-1.61-4.04-1.61-.55-1.4-1.34-1.77-1.34-1.77-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.48 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 016 0c2.29-1.55 3.3-1.23 3.3-1.23.64 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.21.7.82.58C20.56 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
-                GitHub
-              </a>
-            </div>
-          
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!--SECCIÓN CONTACTO
-         Datos de contacto y enlaces a redes profesionales. -->
-    <section id="contact">
-      <div class="container">
-        <div class="contact-inner">
-          <p class="section-label fade-up">Contacto</p>
-          <h2 class="section-title fade-up">¿Trabajamos juntos?</h2>
-          <p class="section-body fade-up">
-            Estoy abierto a nuevas oportunidades, proyectos y colaboraciones.
-            No dudes en escribirme.
+        <div class="hero-bottom">
+          <p class="hero-desc reveal">
+            Soy <strong>Sebastián Rodríguez</strong>, desarrollador web. Hago sitios para negocios locales,
+            aplicaciones con JavaScript, PHP y MySQL, y ahora me estoy especializando en
+            Python y Ciberseguridad.
           </p>
 
-          <p class="contact-email fade-up">
-            📧 <a href="mailto:sebaaarodriguez@hotmail.com">sebaaarodriguez@hotmail.com</a>
-          </p>
-
-          <div class="contact-links fade-up">
-
-            <!-- LinkedIn: red profesional -->
-            <a href="https://www.linkedin.com/in/sebastianrodriguezmendez46/" class="contact-link" target="_blank" rel="noopener">
-              <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
-              LinkedIn
+          <div class="hero-btns reveal">
+            <a href="#projects" class="btn btn-primary">
+              Ver proyectos
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
             </a>
-
-            <!-- GitHub: repositorio de código -->
-            <a href="https://github.com/Pakitis" class="contact-link" target="_blank" rel="noopener">
-              <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.11.82-.26.82-.58v-2.03c-3.34.72-4.04-1.61-4.04-1.61-.55-1.4-1.34-1.77-1.34-1.77-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.48 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 016 0c2.29-1.55 3.3-1.23 3.3-1.23.64 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.21.7.82.58C20.56 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            <a href="https://github.com/Pakitis" class="btn btn-ghost" target="_blank" rel="noopener">
+              <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.11.82-.26.82-.58v-2.03c-3.34.72-4.04-1.61-4.04-1.61-.55-1.4-1.34-1.77-1.34-1.77-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.48 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 016 0c2.29-1.55 3.3-1.23 3.3-1.23.64 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.21.7.82.58C20.56 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
               GitHub
             </a>
+          </div>
+        </div>
 
-            <!-- Descarga directa del CV en PDF -->
-            <a href="assets/cv.pdf" class="contact-link" download>
-              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
-              Descargar CV
+        <!-- Cifras rápidas -->
+        <dl class="hero-stats reveal">
+          <div><dt>Proyectos publicados</dt><dd>10+</dd></div>
+          <div><dt>Webs para negocios</dt><dd>3</dd></div>
+          <div><dt>Programando desde</dt><dd>2025</dd></div>
+        </dl>
+      </div>
+
+      <!-- Cinta animada con tecnologías -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>HTML</span><span>CSS</span><span>JavaScript</span><span>PHP</span><span>MySQL</span><span>Python</span><span>Supabase</span><span>IndexedDB</span><span>Leaflet</span><span>Git</span>
+          <span>HTML</span><span>CSS</span><span>JavaScript</span><span>PHP</span><span>MySQL</span><span>Python</span><span>Supabase</span><span>IndexedDB</span><span>Leaflet</span><span>Git</span>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════ PROYECTOS ═══════════════
+         Cada .project es una fila: captura a un lado, información al otro.
+         Para añadir uno nuevo, copia un bloque <article class="project"> entero. -->
+    <section id="projects">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-label reveal">01 — Trabajo seleccionado</p>
+          <h2 class="section-title reveal">Proyectos <em>destacados</em></h2>
+        </header>
+
+        <div class="projects">
+
+          <!-- ── Top-Bike ── -->
+          <article class="project reveal">
+            <a href="assets/proyectos/top-bike/index.html" class="project-media" target="_blank" rel="noopener" aria-label="Ver demo de Top-Bike">
+              <div class="browser"><span></span><span></span><span></span><em>top-bike.es</em></div>
+              <img src="assets/img/proyectos/top-bike.jpg" alt="Portada de la web de Top-Bike" loading="lazy" width="1280" height="800" />
+            </a>
+            <div class="project-body">
+              <div class="project-meta"><span>Web para negocio</span><span>2026</span></div>
+              <h3 class="project-title">Top-Bike</h3>
+              <p class="project-desc">
+                Web para un concesionario de motos de ocasión y taller en Barberà del Vallès.
+                Catálogo con filtros por año, precio y kilometraje, ordenación por relevancia
+                (las motos más vistas suben primero) y un <strong>modo taller</strong> para gestionar los anuncios.
+              </p>
+              <ul class="project-tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Filtros dinámicos</li></ul>
+              <div class="project-links">
+                <a href="assets/proyectos/top-bike/index.html" class="link-primary" target="_blank" rel="noopener">Ver demo <span aria-hidden="true">↗</span></a>
+                <a href="https://github.com/Pakitis/web-moto" target="_blank" rel="noopener">Código</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- ── App de boda ── (sin captura: usamos un esquema de su arquitectura) -->
+          <article class="project reveal">
+            <a href="https://github.com/Pakitis/Boda-amigos" class="project-media project-media--code" target="_blank" rel="noopener" aria-label="Ver código de la app de boda">
+              <div class="browser"><span></span><span></span><span></span><em>src/</em></div>
+              <pre class="code-tree"><code><b>src/</b>
+├── <i>domain/</i>        <span># modelos y contratos</span>
+│   ├── model/      User · Photo · Score
+│   └── repository/
+├── <i>data/</i>          <span># Supabase o IndexedDB</span>
+│   ├── source/     SupabaseApi · LocalDatabase
+│   └── repository/
+├── <i>service/</i>       <span># lógica de negocio</span>
+│   ├── AuthService.js
+│   ├── PhotoService.js
+│   └── ImageCompressor.js
+└── <i>api/</i>           <span># controladores de pantalla</span>
+    └── Login · Photos · Game · Admin</code></pre>
+            </a>
+            <div class="project-body">
+              <div class="project-meta"><span>App móvil · Arquitectura</span><span>2026</span></div>
+              <h3 class="project-title">App de boda</h3>
+              <p class="project-desc">
+                Aplicación web pensada para móvil para los invitados de una boda: cuenta atrás,
+                álbum de fotos compartido, minijuego con ranking y panel de administración que descarga
+                todas las fotos en un ZIP. Organizada por capas (dominio, datos, servicios y controladores),
+                con <strong>Supabase</strong> como backend y modo sin conexión con <strong>IndexedDB</strong>.
+              </p>
+              <ul class="project-tags"><li>JavaScript (ES Modules)</li><li>Supabase</li><li>IndexedDB</li><li>JSZip</li></ul>
+              <div class="project-links">
+                <a href="https://github.com/Pakitis/Boda-amigos" class="link-primary" target="_blank" rel="noopener">Ver código <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- ── AirFred Outlet ── -->
+          <article class="project reveal">
+            <a href="assets/proyectos/airfred/index.html" class="project-media" target="_blank" rel="noopener" aria-label="Ver demo de AirFred Outlet">
+              <div class="browser"><span></span><span></span><span></span><em>airfred-outlet</em></div>
+              <img src="assets/img/proyectos/airfred.jpg" alt="Portada de la web de AirFred Outlet" loading="lazy" width="1280" height="800" />
+            </a>
+            <div class="project-body">
+              <div class="project-meta"><span>Web para negocio</span><span>2026</span></div>
+              <h3 class="project-title">AirFred Outlet</h3>
+              <p class="project-desc">
+                Landing para una tienda de electrodomésticos outlet en Sabadell. Catálogo de 32 modelos
+                filtrable por categoría, con precio, estado de cada unidad y un medidor de stock restante,
+                pensada para que el cliente consulte antes de ir a la tienda.
+              </p>
+              <ul class="project-tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Diseño responsive</li></ul>
+              <div class="project-links">
+                <a href="assets/proyectos/airfred/index.html" class="link-primary" target="_blank" rel="noopener">Ver demo <span aria-hidden="true">↗</span></a>
+                <a href="https://github.com/Pakitis/electrodomesticos" target="_blank" rel="noopener">Código</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- ── LocalScan ── -->
+          <article class="project reveal">
+            <a href="assets/proyectos/localscan/index.html" class="project-media" target="_blank" rel="noopener" aria-label="Ver demo de LocalScan">
+              <div class="browser"><span></span><span></span><span></span><em>localscan</em></div>
+              <img src="assets/img/proyectos/localscan.jpg" alt="LocalScan mostrando un mapa de Barcelona" loading="lazy" width="1280" height="800" />
+            </a>
+            <div class="project-body">
+              <div class="project-meta"><span>Herramienta · APIs</span><span>2026</span></div>
+              <h3 class="project-title">LocalScan</h3>
+              <p class="project-desc">
+                Detecta negocios locales que no tienen página web usando datos de OpenStreetMap.
+                Busca por ciudad, barrio o GPS, filtra por tipo de negocio y pinta los resultados
+                en un mapa interactivo con código de colores. Ideal para encontrar clientes potenciales.
+              </p>
+              <ul class="project-tags"><li>JavaScript</li><li>OpenStreetMap API</li><li>Leaflet.js</li></ul>
+              <div class="project-links">
+                <a href="assets/proyectos/localscan/index.html" class="link-primary" target="_blank" rel="noopener">Ver demo <span aria-hidden="true">↗</span></a>
+                <a href="https://github.com/Pakitis/localscan" target="_blank" rel="noopener">Código</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- ── 21KLUBB ── -->
+          <article class="project reveal">
+            <a href="assets/proyectos/21klubb/index.html" class="project-media" target="_blank" rel="noopener" aria-label="Ver demo de 21KLUBB">
+              <div class="browser"><span></span><span></span><span></span><em>21klubb</em></div>
+              <img src="assets/img/proyectos/21klubb.jpg" alt="Portada de la web de 21KLUBB" loading="lazy" width="1280" height="800" />
+            </a>
+            <div class="project-body">
+              <div class="project-meta"><span>Web de artista</span><span>2026</span></div>
+              <h3 class="project-title">21KLUBB</h3>
+              <p class="project-desc">
+                Web para un dúo de tekno de Barcelona. Identidad visual oscura con verde ácido,
+                tipografía display, texturas de ruido y scanlines, cinta animada con sus sesiones
+                y secciones de sonido, directo y bookings.
+              </p>
+              <ul class="project-tags"><li>HTML</li><li>CSS</li><li>Animaciones</li><li>Dirección de arte</li></ul>
+              <div class="project-links">
+                <a href="assets/proyectos/21klubb/index.html" class="link-primary" target="_blank" rel="noopener">Ver demo <span aria-hidden="true">↗</span></a>
+                <a href="https://github.com/Pakitis/21klubb" target="_blank" rel="noopener">Código</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- ── Gestión de Base de Datos ── -->
+          <article class="project reveal">
+            <a href="assets/proyectos/bbdd/gestion-bbdd.html" class="project-media" target="_blank" rel="noopener" aria-label="Ver demo de Gestión de Base de Datos">
+              <div class="browser"><span></span><span></span><span></span><em>gestion-bbdd</em></div>
+              <img src="assets/img/proyectos/bbdd.jpg" alt="Panel de control de la gestión de base de datos" loading="lazy" width="1280" height="800" />
+            </a>
+            <div class="project-body">
+              <div class="project-meta"><span>CRUD · Backend</span><span>2025</span></div>
+              <h3 class="project-title">Gestión de Base de Datos</h3>
+              <p class="project-desc">
+                Panel para gestionar usuarios y productos con inserción, edición, eliminación y
+                consultas SQL. El proyecto original usa PHP y MySQL; esta demo interactiva reproduce
+                su funcionamiento en el navegador.
+              </p>
+              <ul class="project-tags"><li>PHP</li><li>MySQL</li><li>SQL</li><li>JavaScript</li></ul>
+              <div class="project-links">
+                <a href="assets/proyectos/bbdd/gestion-bbdd.html" class="link-primary" target="_blank" rel="noopener">Ver demo <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Otros proyectos más pequeños, en formato compacto -->
+        <div class="more">
+          <h3 class="more-title reveal">Más en GitHub</h3>
+          <div class="more-grid">
+            <a href="https://github.com/Pakitis/blog" class="mini reveal" target="_blank" rel="noopener">
+              <span class="mini-top"><span class="mini-lang">PHP · MySQL</span><span class="mini-arrow" aria-hidden="true">↗</span></span>
+              <strong>Blog</strong>
+              <span>Blog con registro, inicio de sesión, perfil de usuario y comentarios guardados en base de datos.</span>
+            </a>
+            <a href="assets/proyectos/calculadora/index.html" class="mini reveal" target="_blank" rel="noopener">
+              <span class="mini-top"><span class="mini-lang">JavaScript</span><span class="mini-arrow" aria-hidden="true">↗</span></span>
+              <strong>Calculadora</strong>
+              <span>Calculadora con operaciones básicas hecha con HTML, CSS y JavaScript puro.</span>
+            </a>
+            <a href="https://github.com/Pakitis/suma-de-letras" class="mini reveal" target="_blank" rel="noopener">
+              <span class="mini-top"><span class="mini-lang">JavaScript</span><span class="mini-arrow" aria-hidden="true">↗</span></span>
+              <strong>Suma de letras</strong>
+              <span>Cuenta cuántas veces aparece cada letra en un texto y las muestra ordenadas.</span>
+            </a>
+            <a href="https://github.com/Pakitis" class="mini mini--all reveal" target="_blank" rel="noopener">
+              <span class="mini-top"><span class="mini-lang">github.com/Pakitis</span><span class="mini-arrow" aria-hidden="true">↗</span></span>
+              <strong>Ver todos los repositorios</strong>
+              <span>Código, ejercicios y experimentos.</span>
             </a>
           </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════ SOBRE MÍ ═══════════════ -->
+    <section id="about">
+      <div class="container about-grid">
+        <div>
+          <p class="section-label reveal">02 — Sobre mí</p>
+          <h2 class="section-title reveal">Autodidacta, <em>organizado</em> y con ganas de seguir creciendo.</h2>
+        </div>
+
+        <div class="about-text">
+          <p class="reveal">
+            Empecé creando páginas web y bases de datos con PHP y MySQL, y desde entonces no he parado:
+            hoy hago webs completas para negocios reales, aplicaciones que se conectan a APIs y
+            servicios en la nube, y cuido tanto el código como el diseño.
+          </p>
+          <p class="reveal">
+            En 2025 hice prácticas de programación, bases de datos e IA, donde trabajé en optimización
+            de código, integración de IA y mejora de consultas SQL. Ahora estoy ampliando mis
+            conocimientos en <strong>Python</strong> y <strong>Ciberseguridad</strong>.
+          </p>
+
+          <!-- Línea temporal -->
+          <ol class="timeline reveal">
+            <li><span class="tl-year">Ahora</span><span class="tl-text">Formación en Ciberseguridad y Python</span></li>
+            <li><span class="tl-year">2026</span><span class="tl-text">Webs para negocios locales y apps con Supabase</span></li>
+            <li><span class="tl-year">2025</span><span class="tl-text">Prácticas en Programación, BBDD e IA</span></li>
+            <li><span class="tl-year">2025</span><span class="tl-text">Primeros proyectos con PHP, MySQL y JavaScript</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════ STACK / HABILIDADES ═══════════════ -->
+    <section id="skills">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-label reveal">03 — Stack</p>
+          <h2 class="section-title reveal">Con qué <em>trabajo</em></h2>
+        </header>
+
+        <div class="skills-grid">
+          <div class="skill-card reveal">
+            <span class="skill-num">/01</span>
+            <h3>Frontend</h3>
+            <ul><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Diseño responsive</li><li>Animaciones CSS</li></ul>
+          </div>
+          <div class="skill-card reveal">
+            <span class="skill-num">/02</span>
+            <h3>Backend y datos</h3>
+            <ul><li>PHP</li><li>MySQL</li><li>SQL</li><li>Supabase</li><li>IndexedDB</li></ul>
+          </div>
+          <div class="skill-card reveal">
+            <span class="skill-num">/03</span>
+            <h3>Herramientas</h3>
+            <ul><li>Git y GitHub</li><li>APIs REST</li><li>Leaflet / OpenStreetMap</li><li>Integración de IA</li></ul>
+          </div>
+          <div class="skill-card skill-card--learning reveal">
+            <span class="skill-num">/04</span>
+            <h3>Aprendiendo</h3>
+            <ul><li>Ciberseguridad</li><li>Python avanzado</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════ CONTACTO ═══════════════ -->
+    <section id="contact">
+      <div class="container contact-inner">
+        <p class="section-label reveal">04 — Contacto</p>
+        <h2 class="contact-title reveal">¿Tienes un proyecto<br />en <em>mente</em>?</h2>
+        <p class="contact-desc reveal">
+          Estoy abierto a nuevas oportunidades, proyectos y colaboraciones. Escríbeme y te respondo pronto.
+        </p>
+
+        <a href="mailto:sebaaarodriguez@hotmail.com" class="contact-email reveal">
+          sebaaarodriguez@hotmail.com
+          <span aria-hidden="true">→</span>
+        </a>
+
+        <div class="contact-links reveal">
+          <a href="https://www.linkedin.com/in/sebastianrodriguezmendez46/" target="_blank" rel="noopener">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+            LinkedIn
+          </a>
+          <a href="https://github.com/Pakitis" target="_blank" rel="noopener">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.11.82-.26.82-.58v-2.03c-3.34.72-4.04-1.61-4.04-1.61-.55-1.4-1.34-1.77-1.34-1.77-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.48 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 016 0c2.29-1.55 3.3-1.23 3.3-1.23.64 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.21.7.82.58C20.56 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            GitHub
+          </a>
+          <!-- ✏️ Sube tu CV como assets/cv.pdf y descomenta este enlace:
+          <a href="assets/cv.pdf" download>Descargar CV</a>
+          -->
         </div>
       </div>
     </section>
 
   </main>
 
- 
   <footer>
-    <div class="container">
-      <p>© 2025 Sebastián Rodríguez · Diseñado y construido con cariño</p>
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> Sebastián Rodríguez</p>
+      <p>Diseñado y programado a mano · Barcelona</p>
+      <a href="#hero" class="to-top">Volver arriba ↑</a>
     </div>
   </footer>
 
-
   <script src="assets/js/main.js"></script>
-
 </body>
 </html>
