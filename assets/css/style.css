@@ -192,6 +192,15 @@ section { padding: 128px 0; position: relative; }
 #hero.liquid-hover { cursor: grab; user-select: none; }
 #hero.liquid-grabbing { cursor: grabbing; user-select: none; }
 #hero.liquid-grabbing * { cursor: grabbing; }
+.liquid-hint {
+  display: inline-block;
+  margin-left: 16px;
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.04em;
+  color: var(--muted);
+  opacity: 0; transition: opacity 1s var(--ease) 1.2s;
+}
+#hero.liquid-on .liquid-hint { opacity: 0.8; }
+@media (max-width: 720px) { .liquid-hint { display: none; } }
 
 .hero-status {
   display: inline-flex; align-items: center; gap: 10px;
